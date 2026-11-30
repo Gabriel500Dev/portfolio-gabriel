@@ -1,351 +1,209 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Currículo | Gabriel Fabiano Teixeira</title>
+<title>Currículo - Fabiano Roberto Teixeira</title>
 
 <style>
-:root {
-    --navy: #142536;
-    --cyan: #159c9b;
-    --text: #263442;
-    --muted: #667583;
-    --line: #e1e8ed;
-    --light: #f4f7f9;
-}
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-body {
-    background: #e9eef2;
-    color: var(--text);
-    font-family: "Segoe UI", Arial, sans-serif;
-    padding: 35px 15px;
-    line-height: 1.5;
+@page {
+    size: A4 portrait;
+    margin: 0;
 }
 
-.cv {
-    width: 100%;
-    max-width: 850px;
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #e9edf2;
+    color: #303846;
+    padding: 20px;
+    line-height: 1.4;
+}
+
+.curriculo {
+    width: 210mm;
+    height: 297mm;
     margin: auto;
     background: white;
-    box-shadow: 0 10px 40px rgba(20,37,54,0.12);
+    display: grid;
+    grid-template-columns: 67mm 1fr;
     overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,.12);
 }
 
-/* CABEÇALHO */
+/* LATERAL */
 
-.header {
-    background: var(--navy);
+.lateral {
+    background: #172d49;
     color: white;
-    padding: 38px 45px;
-    display: flex;
-    align-items: center;
-    gap: 28px;
-    border-bottom: 5px solid var(--cyan);
+    padding: 25px 20px;
 }
 
-.photo {
-    width: 112px;
-    height: 112px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    border: 3px solid var(--cyan);
-    background: #20394d;
+.foto {
+    width: 145px;
+    height: 165px;
+    margin: 0 auto 22px;
+    border: 3px solid white;
+    border-radius: 7px;
+    overflow: hidden;
+    background: #dce3eb;
+    color: #172d49;
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
-    color: #b9d3dc;
-    font-size: 11px;
     text-align: center;
+    font-size: 12px;
 }
 
-.photo img {
+.foto img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-.header-info h1 {
-    font-size: 29px;
-    font-weight: 750;
-    letter-spacing: 0.5px;
-    margin-bottom: 5px;
-}
-
-.header-info .profession {
-    color: #70d5d0;
+.lateral h2 {
     font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 1.2px;
     text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 22px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #5d9ee6;
 }
 
-.header-info .location {
-    color: #d0dbe4;
-    font-size: 13px;
-    margin-top: 8px;
+.lateral p {
+    font-size: 12px;
+    margin-bottom: 11px;
+    overflow-wrap: anywhere;
+}
+
+.lateral strong {
+    color: #a9d0ff;
+    display: block;
+    font-size: 11px;
+    margin-bottom: 2px;
 }
 
 /* CONTEÚDO */
 
-.content {
-    padding: 35px 45px 40px;
+.conteudo {
+    padding: 35px 29px;
 }
 
-.section {
-    margin-bottom: 26px;
+.cabecalho {
+    border-bottom: 3px solid #315c8b;
+    padding-bottom: 17px;
+    margin-bottom: 23px;
 }
 
-.section-title {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    color: var(--navy);
-    font-size: 15px;
-    font-weight: 750;
+.cabecalho h1 {
+    color: #172d49;
+    font-size: 26px;
+    line-height: 1.2;
     text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 13px;
-}
-
-.section-title::before {
-    content: "";
-    width: 4px;
-    height: 19px;
-    background: var(--cyan);
-    border-radius: 5px;
-}
-
-.section p {
-    font-size: 13.5px;
-    color: #435260;
-    line-height: 1.75;
-}
-
-/* CONTATO */
-
-.contact-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px 25px;
-}
-
-.contact-item {
-    font-size: 13px;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    overflow-wrap: anywhere;
-}
-
-.contact-item strong {
-    color: var(--navy);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-}
-
-.contact-item span {
-    color: #435260;
-}
-
-/* EXPERIÊNCIA */
-
-.experience-card {
-    border-left: 2px solid var(--line);
-    padding-left: 18px;
-    margin-left: 3px;
-}
-
-.experience-card h3 {
-    font-size: 14px;
-    color: var(--navy);
-    margin-bottom: 3px;
-}
-
-.experience-card .subtitle {
-    color: var(--cyan);
-    font-size: 12px;
-    font-weight: 700;
     margin-bottom: 8px;
 }
 
-.experience-card ul {
-    padding-left: 18px;
-}
-
-.experience-card li {
+.cabecalho p {
+    color: #52769d;
     font-size: 13px;
-    color: #435260;
-    margin-bottom: 5px;
+    font-weight: bold;
+    letter-spacing: .8px;
+    text-transform: uppercase;
 }
 
-/* HABILIDADES */
-
-.skills {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+.secao {
+    margin-bottom: 23px;
 }
 
-.skill {
-    background: var(--light);
-    border-left: 3px solid var(--cyan);
-    padding: 10px 13px;
+.secao h2 {
+    font-size: 15px;
+    color: #172d49;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    border-bottom: 2px solid #dce5ef;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+}
+
+.secao p {
     font-size: 12.5px;
-    font-weight: 600;
-    color: #344654;
+    text-align: justify;
+    margin-bottom: 8px;
 }
 
-/* CURSOS */
-
-.course-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 9px;
+.experiencia {
+    margin-bottom: 17px;
+    padding-left: 12px;
+    border-left: 3px solid #5d9ee6;
 }
 
-.course {
-    padding: 9px 12px;
-    border: 1px solid var(--line);
-    border-radius: 5px;
+.experiencia h3 {
+    color: #243e5d;
+    font-size: 13px;
+    margin-bottom: 3px;
+}
+
+.empresa {
+    color: #52769d;
+    font-size: 12px !important;
+    font-weight: bold;
+    margin-bottom: 6px !important;
+}
+
+.experiencia p {
+    font-size: 12px;
+}
+
+.lista {
+    padding-left: 17px;
+}
+
+.lista li {
     font-size: 12.5px;
-    color: #435260;
-}
-
-/* RODAPÉ */
-
-.footer {
-    background: #f4f7f9;
-    padding: 14px 45px;
-    text-align: center;
-    color: #788794;
-    font-size: 10px;
-    letter-spacing: 1px;
-}
-
-/* BOTÃO */
-
-.print-button {
-    display: block;
-    margin: 22px auto 0;
-    padding: 13px 28px;
-    border: none;
-    border-radius: 7px;
-    background: var(--navy);
-    color: white;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.print-button:hover {
-    background: var(--cyan);
-}
-
-/* CELULAR */
-
-@media (max-width: 600px) {
-    body {
-        padding: 10px;
-    }
-
-    .header {
-        padding: 27px 20px;
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .header-info h1 {
-        font-size: 24px;
-    }
-
-    .content {
-        padding: 28px 22px;
-    }
-
-    .contact-grid,
-    .skills,
-    .course-list {
-        grid-template-columns: 1fr;
-    }
-
-    .footer {
-        padding: 14px 20px;
-    }
+    margin-bottom: 6px;
 }
 
 /* IMPRESSÃO */
 
-@page {
-    size: A4;
-    margin: 0;
-}
-
 @media print {
     body {
-        background: white;
         padding: 0;
-        -webkit-print-color-adjust: exact;
+        background: white;
         print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
     }
 
-    .cv {
-        max-width: none;
-        width: 210mm;
-        min-height: 297mm;
+    .curriculo {
+        margin: 0;
         box-shadow: none;
     }
+}
 
-    .header {
-        background: white !important;
-        color: var(--navy);
-        border-bottom: 2px solid var(--cyan);
-        padding: 28px 38px;
+/* CELULAR */
+
+@media screen and (max-width: 700px) {
+    body {
+        padding: 0;
     }
 
-    .header-info .location {
-        color: #526170;
+    .curriculo {
+        width: 100%;
+        height: auto;
+        min-height: 100vh;
+        grid-template-columns: 1fr;
     }
 
-    .photo {
-        background: #f4f7f9;
-        color: #526170;
+    .lateral {
+        padding: 25px;
     }
 
-    .content {
-        padding: 26px 38px;
-    }
-
-    .section {
-        margin-bottom: 20px;
-    }
-
-    .skill {
-        background: #f4f7f9 !important;
-    }
-
-    .footer {
-        background: white;
-        border-top: 1px solid var(--line);
-    }
-
-    .print-button {
-        display: none;
-    }
-
-    a {
-        color: inherit;
-        text-decoration: none;
+    .conteudo {
+        padding: 28px 24px;
     }
 }
 </style>
@@ -353,179 +211,160 @@ body {
 
 <body>
 
-<main class="cv">
+<div class="curriculo">
 
-    <header class="header">
+    <aside class="lateral">
 
-        <div class="photo">
-            <!-- COLOQUE SUA FOTO AQUI -->
-           
-            
-            <img src="foto.jpg" alt="Foto de Gabriel">
-            
+        <div class="foto">
+            <img
+                src="foto2.jpg"
+                alt="Foto de Fabiano Roberto Teixeira"
+                onerror="this.style.display='none';
+                this.parentElement.textContent='ESPAÇO PARA FOTO';"
+            >
         </div>
 
-        <div class="header-info">
-            <h1>Gabriel Fabiano Teixeira</h1>
+        <h2>Contato</h2>
 
-            <div class="profession">
-                Tecnologia • Informática • Games
-            </div>
+        <p>
+            <strong>Telefone / WhatsApp</strong>
+            +55 (43) 99875-5524
+        </p>
 
-            <div class="location">
-                Santo Antônio da Platina – Paraná
-            </div>
-        </div>
+        <p>
+            <strong>Localização</strong>
+            Santo Antônio da Platina - PR
+        </p>
 
-    </header>
+        <h2>Informações</h2>
 
-    <div class="content">
+        <p>
+            <strong>Idade</strong>
+            43 anos
+        </p>
 
-        <section class="section">
+        <p>
+            <strong>Estado civil</strong>
+            Casado
+        </p>
 
-            <h2 class="section-title">Contato</h2>
+        <h2>Habilitação</h2>
 
-            <div class="contact-grid">
+        <p>
+            <strong>CNH</strong>
+            Categoria D. Possui EAR.
+        </p>
 
-                <div class="contact-item">
-                    <strong>WhatsApp</strong>
-                    <span>(43) 99873-1072</span>
-                </div>
+        
 
-                <div class="contact-item">
-                    <strong>E-mail</strong>
-                    <span>bielgabrielfabianoteixeira@gmail.com</span>
-                </div>
+        <h2>Escolaridade</h2>
 
-                <div class="contact-item">
-                    <strong>Localização</strong>
-                    <span>Santo Antônio da Platina – PR</span>
-                </div>
+        <p>
+            Ensino Fundamental.
+        </p>
 
-            </div>
+    </aside>
 
-        </section>
 
-        <section class="section">
+    <main class="conteudo">
 
-            <h2 class="section-title">Objetivo profissional</h2>
+        <header class="cabecalho">
+            <h1>Fabiano Roberto Teixeira</h1>
+  </header>
 
-            <p>
-                
-                Busco uma oportunidade profissional em uma loja de tecnologia ou games, com interesse em adquirir experiência no setor, conhecer o mercado e desenvolver novas habilidades em um ambiente ligado à tecnologia.
-                   </p>
 
-        </section>
+        <section class="secao">
 
-        <section class="section">
-
-            <h2 class="section-title">Experiência profissional</h2>
-
-            <div class="experience-card">
-
-                <h3>Editor de Vídeo Freelancer</h3>
-
-                <div class="subtitle">
-                    Trabalho independente
-                </div>
-
-                <ul>
-                    <li>
-                        Edição e montagem de vídeos utilizando
-                        CapCut.
-                    </li>
-
-                    <li>
-                        Organização de materiais audiovisuais
-                        e criação de conteúdos digitais.
-                    </li>
-
-                    <li>
-                        Conhecimentos em formatos de vídeos
-                        para plataformas digitais.
-                    </li>
-                </ul>
-
-            </div>
-
-        </section>
-
-        <section class="section">
-
-            <h2 class="section-title">Formação acadêmica</h2>
+            <h2>Perfil Profissional</h2>
 
             <p>
-                <strong>Ensino Médio Completo</strong>
+                Profissional com experiência nas áreas de
+                transporte e produção de maravalha.
+                Atuou como motorista e encarregado de
+                produção, possuindo CNH categoria D.
+                Perfil comprometido, responsável e com
+                experiência em atividades operacionais.
             </p>
 
         </section>
 
-        <section class="section">
 
-            <h2 class="section-title">Conhecimentos e habilidades</h2>
+        <section class="secao">
 
-            <div class="skills">
+            <h2>Experiência Profissional</h2>
 
-                <div class="skill">Informática e tecnologia</div>
+            <div class="experiencia">
 
-                <div class="skill">Edição de vídeos – CapCut</div>
+                <h3>Encarregado de Produção de Maravalha</h3>
 
-                <div class="skill">Criação e desenvolvimento de sites</div>
+                <p class="empresa">
+                    Paraíso — 4 anos
+                </p>
 
-                <div class="skill">Lógica de programação</div>
-
-                <div class="skill">Ferramentas digitais e Canva</div>
-
-                <div class="skill">Conhecimentos sobre games</div>
-
-            </div>
-
-        </section>
-
-        <section class="section">
-
-            <h2 class="section-title">Cursos complementares</h2>
-
-            <div class="course-list">
-
-                <div class="course">Edição de Vídeo</div>
-
-                <div class="course">Canva</div>
-
-                <div class="course">Robótica</div>
-
-                <div class="course">Programação</div>
+                <p>
+                    Atuação no acompanhamento e organização
+                    das atividades de produção de maravalha,
+                    contribuindo para o funcionamento e
+                    andamento da rotina produtiva.
+                </p>
 
             </div>
 
+
+            <div class="experiencia">
+
+                <h3>Motorista de Transporte de Maravalha</h3>
+
+                <p class="empresa">
+                    Sítio Paraíso — 2 anos
+                </p>
+
+                <p>
+                    Experiência no transporte de maravalha,
+                    realizando o deslocamento de materiais
+                    e atendendo às demandas operacionais.
+                </p>
+
+            </div>
+            
+            <div class="experiencia">
+
+    <h3>Operador de Produção</h3>
+
+    <p class="empresa">
+        Yazaki — 6 anos
+    </p>
+
+    <p>
+        Experiência na área de produção industrial,
+        atuando como operador de produção e
+        realizando atividades relacionadas aos
+        processos produtivos da empresa.
+    </p>
+
+</div>
+
         </section>
 
-        <section class="section">
 
-            <h2 class="section-title">Informações adicionais</h2>
+        <section class="secao">
 
-            <p>
-                <strong>Idiomas:</strong> Inglês básico.
-            </p>
+            <h2>Habilidades e Competências</h2>
 
-            <p>
-                <strong>Formação complementar:</strong>
-                Participação no Tiro de Guerra(Concluido).
-            </p>
+            <ul class="lista">
+                <li>Experiência em produção de maravalha.</li>
+                <li>Experiência como encarregado de produção.</li>
+                <li>Experiência com transporte de materiais.</li>
+                <li>CNH categoria D.</li>
+                <li>Organização e responsabilidade.</li>
+                <li>Comprometimento profissional.</li>
+            </ul>
 
         </section>
 
-    </div>
+    </main>
 
-    <footer class="footer">
-        GABRIEL FABIANO TEIXEIRA • CURRÍCULO PROFISSIONAL
-    </footer>
-
-</main>
-
-<button class="print-button" onclick="window.print()">
-    IMPRIMIR / SALVAR EM PDF
-</button>
+</div>
 
 </body>
 </html>
